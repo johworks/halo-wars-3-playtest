@@ -21,3 +21,11 @@
 Use the same build on two PCs, then watch the same fight from both clients. Check the roof mounts, Sentinel damage, extra crawler arrival, and new Walker production at the War Council. Local Bedrock Skirmish and the no-capture guardian clear have been verified. Two-PC synchronization and onboard crawler production are open.
 
 Report results in [GitHub Issues](https://github.com/johworks/halo-wars-3-playtest/issues/new/choose) with the release version.
+
+## Timed Skitterer trial
+
+In the issue #2 test build, each Brood Walker spawns one free Skitterer beside its current position every 20 game seconds. The first spawns 20 seconds after the Walker enters play. Spawning starts automatically and replaces the stationary flag queue.
+
+Each Walker gets three spawns over its lifetime. Decimus starts with three separate Skitterers, so the starter Walker can bring that group to six. Every new Walker gets its own three spawns.
+
+On Bedrock as Decimus, move the starter Walker away from the starting area and deselect it. Watch where the next Skitterer arrives. After the third spawn, wait at least 40 more game seconds and check that the count stays at six. Check the Walker's starting area for removal of the production flag.

@@ -19,3 +19,15 @@ Keep the expanded game package under an untracked workspace directory. Use Isabe
 ```
 
 The resulting package and manifest go together. Test from a local mod folder before preparing a release. The playable release ZIP should contain this matched pair and the corresponding player guide.
+
+## Build the timed Skitterer trial
+
+Expand the v0.1.0 playtest package into `.local/playtest-source`, then stage and pack the trial.
+
+```powershell
+python ./scripts/stage_brood_timed_spawns.py ./.local/playtest-source ./build/timed-skitterers/source
+& ./scripts/Pack-BroodTrial.ps1 `
+  -Source ./build/timed-skitterers/source `
+  -Runtime ./build/timed-skitterers/runtime `
+  -Isabel C:/Tools/Isabel.exe
+```
