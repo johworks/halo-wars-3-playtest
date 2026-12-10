@@ -1,0 +1,11 @@
+/.local/
+/build/
+/dist/
+/reference/
+*.pkg
+*.zip
+*.blend1
+__pycache__/
+*.pyc
+.env
+.env.*

@@ -1,0 +1,30 @@
+name: Playtest bug
+description: Report unexpected behavior from a playtest.
+title: "[Bug] "
+body:
+  - type: input
+    id: version
+    attributes:
+      label: Playtest release
+      placeholder: v0.1.0
+    validations:
+      required: true
+  - type: input
+    id: match
+    attributes:
+      label: Match setup
+      placeholder: Bedrock, Decimus vs. Cutter, private two-PC custom match
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Include which player did each action if it happened in multiplayer.
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: What happened, and what did you expect?
+      description: Attach a screenshot or clip if available.
+    validations:
+      required: true

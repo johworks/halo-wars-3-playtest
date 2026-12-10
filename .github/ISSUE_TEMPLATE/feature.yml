@@ -1,0 +1,16 @@
+name: Feature request
+description: Suggest a unit, mechanic, balance change, or visual improvement.
+title: "[Feature] "
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would you like to change?
+      description: Describe the feature and what it would add to a match.
+    validations:
+      required: true
+  - type: textarea
+    id: behavior
+    attributes:
+      label: What should we see in a playtest?
+      description: Include a unit, faction, map, or scenario if you have one in mind.
