@@ -13,31 +13,31 @@ CRAWLER = "cov_veh_brood_crawler"
 NULL_ID = "#ffffffff-ffff-ffff-ffff-ffffffffffff"
 
 
-def identifier(label, script_name=SCRIPT_NAME):
-    return f"#{uuid5(NAMESPACE_URL, script_name + '/' + label)}"
+def identifier(label):
+    return f"#{uuid5(NAMESPACE_URL, SCRIPT_NAME + '/' + label)}"
 
 
-def variable(parent, name, kind, value=None, optional=False, *, script_name=SCRIPT_NAME):
-    node = ET.SubElement(parent, "TriggerVar", ID=identifier(name, script_name), Type=kind, Name=name,
+def variable(parent, name, kind, value=None, optional=False):
+    node = ET.SubElement(parent, "TriggerVar", ID=identifier(name), Type=kind, Name=name,
                          IsNull="true" if optional else "false")
     node.text = value
     return node.attrib["ID"]
 
 
-def opcode(parent, id_name, kind, signature, nodes, *, script_name=SCRIPT_NAME, invert=False):
+def opcode(parent, id_name, kind, signature, nodes):
     opcode_name, dbid, version = signature
-    attributes = {"ID": identifier(id_name, script_name), "Type": opcode_name, "DBID": str(dbid),
+    attributes = {"ID": identifier(id_name), "Type": opcode_name, "DBID": str(dbid),
                   "Version": str(version), "CommentOut": "false"}
     if kind == "Condition":
-        attributes.update(Invert=str(invert).lower(), Async="false", AsyncParameterKey="0")
+        attributes.update(Invert="false", Async="false", AsyncParameterKey="0")
     node = ET.SubElement(parent, kind, attributes)
     for direction, name, slot, ref, optional in nodes:
         item = ET.SubElement(node, direction, Name=name, SigID=str(slot), Optional=str(optional).lower())
         item.text = ref
 
 
-def trigger(parent, name, active, conditional, *, script_name=SCRIPT_NAME):
-    node = ET.SubElement(parent, "Trigger", ID=identifier(name, script_name), X="0", Y="0", GroupID=NULL_ID,
+def trigger(parent, name, active, conditional):
+    node = ET.SubElement(parent, "Trigger", ID=identifier(name), X="0", Y="0", GroupID=NULL_ID,
                          Name=name, Active=str(active).lower(), EvaluateFrequency="0",
                          EvalLimit="1" if conditional else "0",
                          CommentOut="false", ConditionalTrigger=str(conditional).lower(),

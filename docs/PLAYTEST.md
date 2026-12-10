@@ -24,8 +24,8 @@ Report results in [GitHub Issues](https://github.com/johworks/halo-wars-3-playte
 
 ## Timed Skitterer trial
 
-In the issue #2 test build, each Brood Walker attempts to spawn one free Skitterer every 20 game seconds, starting 20 seconds after the Walker enters play. The Skitterer spawns beside the Walker's position at that moment. The stationary flag is removed and no production input is required.
+In the issue #2 test build, each Brood Walker spawns one free Skitterer beside its current position every 20 game seconds. The first spawns 20 seconds after the Walker enters play. Spawning starts automatically and replaces the stationary flag queue.
 
-The trial cap is six living Brood Walker Skitterers per player, shared across all of that player's Walkers. The three starting Skitterers count whether they are mounted or on the ground. A Walker skips a cycle at the cap and checks again 20 seconds later, so a loss opens a slot for a future cycle.
+Each Walker gets three spawns over its lifetime. Decimus starts with three separate Skitterers, so the starter Walker can bring that group to six. Every new Walker gets its own three spawns.
 
-On Bedrock as Decimus, move the starter Walker away from the starting area and deselect it. Check that new Skitterers appear beside it up to six total. Wait through at least two more cycles, then lose a Skitterer and verify that a later cycle fills the vacancy. Check the old flag position and the Walker's controls for removal of manual production.
+On Bedrock as Decimus, move the starter Walker away from the starting area and deselect it. Watch where the next Skitterer arrives. After the third spawn, wait at least 40 more game seconds and check that the count stays at six. Check the Walker's starting area for removal of the production flag.
